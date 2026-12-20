@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0e2620">
+<title>김지완의 모바일 탑승권 | Santa Air SA1224</title>
+<meta name="description" content="산타 할아버지가 지완이에게 주는 크리스마스 기념 탑승권">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- tokens ---------- */
+:root {
+  --night: #0e2620;
+  --night-deep: #081814;
+  --night-soft: #17382f;
+  --snow: #fbfcfa;
+  --ink: #14231f;
+  --ink-soft: #52665f;
+  --line: #d9e2de;
+  --berry: #b3203a;
+  --berry-deep: #8c1830;
+  --gold: #f2c14e;
+  --mist: #a9c0b7;
+
+  --font-ui: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Noto Sans KR", system-ui, sans-serif;
+  --font-letter: "Gowun Batang", "Noto Serif KR", "AppleMyungjo", serif;
+  --font-hand: "Nanum Pen Script", "Gowun Batang", cursive;
+
+  --col: 430px;
+  --pad: 16px;
+  --notch: 11px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--night-deep);
+  color: var(--snow);
+  font-family: var(--font-ui);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+body.is-locked { overflow: hidden; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+[hidden] { display: none !important; }
+
+/* ---------- phone column ---------- */
+.app {
+  position: relative;
+  width: min(100%, var(--col));
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  background:
+    radial-gradient(120% 40% at 50% 0%, #1f5a49 0%, rgba(31, 90, 73, 0) 70%),
+    linear-gradient(180deg, var(--night) 0%, #0b1f1a 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .05), 0 30px 80px rgba(0, 0, 0, .5);
+}
+.app::before { /* tiny star field */
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.2px 1.2px at 12% 8%, rgba(255,255,255,.7) 50%, transparent 52%),
+    radial-gradient(1px 1px at 84% 14%, rgba(255,255,255,.55) 50%, transparent 52%),
+    radial-gradient(1.4px 1.4px at 66% 4%, rgba(242,193,78,.8) 50%, transparent 52%),
+    radial-gradient(1px 1px at 30% 20%, rgba(255,255,255,.45) 50%, transparent 52%),
+    radial-gradient(1.2px 1.2px at 92% 34%, rgba(255,255,255,.5) 50%, transparent 52%),
+    radial-gradient(1px 1px at 6% 46%, rgba(255,255,255,.4) 50%, transparent 52%);
+}
+
+/* fixed layers aligned to the phone column */
+.col-fixed {
+  position: fixed;
+  top: 0; bottom: 0; left: 50%;
+  width: min(100%, var(--col));
+  transform: translateX(-50%);
+}
+
+/* ---------- snow ---------- */
+.snow { z-index: 0; overflow: hidden; pointer-events: none; }
+.flake {
+  position: absolute;
+  top: -14px;
+  border-radius: 50%;
+  background: #fff;
+  animation: fall linear infinite;
+  will-change: transform;
+}
+@keyframes fall {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(var(--dx), calc(100vh + 30px), 0); }
+}
+
+/* ---------- app bar ---------- */
+.appbar {
+  position: relative; z-index: 2;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  padding: calc(env(safe-area-inset-top) + 8px) 8px 8px;
+}
+.appbar-title {
+  margin: 0;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.appbar-title small {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--mist);
+  line-height: 1.2;
+}
+.brand-mark { width: 36px; height: 36px; margin: 0 4px; }
+.icon-btn {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: transparent;
+  color: var(--snow);
+}
+.icon-btn:hover { background: rgba(255,255,255,.08); }
+.icon-btn svg { width: 22px; height: 22px; }
+
+/* ---------- ticket ---------- */
+main { position: relative; z-index: 1; flex: 1; padding: 6px var(--pad) 8px; }
+.ticket-wrap { perspective: 1400px; }
+.ticket-wrap.is-entering { animation: rise .8s var(--ease-out) both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(48px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+.flip {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform .8s var(--ease-out);
+}
+.flip.is-flipped { transform: rotateY(180deg); }
+.face {
+  grid-area: 1 / 1;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .38));
+  min-width: 0;
+}
+.face-back { transform: rotateY(180deg); display: flex; }
+
+.ticket-card { display: flex; flex-direction: column; color: var(--ink); }
+
+/* notched sections */
+.t-main, .t-stub {
+  background: var(--snow);
+  -webkit-mask-composite: source-in;
+          mask-composite: intersect;
+}
+.t-main {
+  border-radius: 20px 20px 0 0;
+  overflow: hidden;
+  -webkit-mask-image:
+    radial-gradient(circle var(--notch) at 0 100%, transparent calc(var(--notch) - .5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at 100% 100%, transparent calc(var(--notch) - .5px), #000 var(--notch));
+          mask-image:
+    radial-gradient(circle var(--notch) at 0 100%, transparent calc(var(--notch) - .5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at 100% 100%, transparent calc(var(--notch) - .5px), #000 var(--notch));
+}
+.t-stub {
+  position: relative;
+  border-radius: 0 0 20px 20px;
+  padding: 18px 20px 20px;
+  -webkit-mask-image:
+    radial-gradient(circle var(--notch) at 0 0, transparent calc(var(--notch) - .5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at 100% 0, transparent calc(var(--notch) - .5px), #000 var(--notch));
+          mask-image:
+    radial-gradient(circle var(--notch) at 0 0, transparent calc(var(--notch) - .5px), #000 var(--notch)),
+    radial-gradient(circle var(--notch) at 100% 0, transparent calc(var(--notch) - .5px), #000 var(--notch));
+}
+.t-stub::before { /* perforation */
+  content: "";
+  position: absolute; top: 0; left: calc(var(--notch) + 8px); right: calc(var(--notch) + 8px);
+  border-top: 2px dashed #b9c8c2;
+}
+
+/* header band */
+.t-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 14px 18px 13px;
+  background: var(--berry);
+  color: #fff;
+}
+.t-brand { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.t-brand svg { width: 28px; height: 28px; flex: none; }
+.t-brand strong {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -.01em;
+  line-height: 1;
+}
+.t-class {
+  flex: none;
+  padding: 5px 11px 6px;
+  border-radius: 99px;
+  background: var(--berry-deep);
+  color: var(--gold);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.2;
+}
+.candy {
+  height: 7px;
+  background: repeating-linear-gradient(-45deg, #fff 0 6px, var(--berry) 6px 12px);
+}
+
+.t-body { padding: 18px 20px 20px; }
+
+.label {
+  display: block;
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.label span { font-family: var(--font-display); font-weight: 500; }
+
+.passenger { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.passenger-name { margin: 2px 0 0; font-size: 28px; line-height: 1.15; font-weight: 700; }
+.passenger-name span {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: .08em;
+  color: var(--ink-soft);
+}
+.status {
+  flex: none;
+  margin-bottom: 4px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  border: 1.5px solid #1b7a56;
+  color: #146245;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* route */
+.route {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: 6px;
+  margin: 22px 0 20px;
+}
+.code {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(46px, 15.5vw, 62px);
+  line-height: .95;
+  letter-spacing: -.03em;
+  font-variation-settings: "opsz" 96;
+}
+.city { margin: 8px 0 0; font-size: 13px; line-height: 1.35; font-weight: 500; }
+.city small { display: block; font-size: 12px; color: var(--ink-soft); font-weight: 400; }
+.route-dest { text-align: right; }
+.route-mid { padding-top: 14px; text-align: center; min-width: 0; }
+.route-line { position: relative; height: 28px; }
+.route-line::before {
+  content: "";
+  position: absolute; left: 6px; right: 6px; top: 50%;
+  border-top: 2px dashed var(--berry);
+}
+.route-line::after { /* end dot */
+  content: "";
+  position: absolute; left: 0; top: calc(50% - 4px);
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--berry);
+}
+.route-line svg {
+  position: absolute; left: 50%; top: 50%;
+  width: 30px; height: 30px;
+  transform: translate(-50%, -50%) rotate(90deg);
+  padding: 4px;
+  background: var(--snow);
+  fill: var(--berry);
+}
+.route-time { margin: 2px 0 0; font-size: 12px; color: var(--ink-soft); line-height: 1.3; }
+
+/* info grid */
+.info {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.info > div { padding: 12px 0 10px; border-bottom: 1px solid var(--line); min-width: 0; }
+.info > div + div { padding-left: 12px; }
+.info > div:nth-child(3n + 1) { padding-left: 0; }
+.info > div:nth-child(3n + 2),
+.info > div:nth-child(3n) { border-left: 1px solid var(--line); }
+.info dt { font-size: 12px; color: var(--ink-soft); line-height: 1.3; }
+.info dt span { font-family: var(--font-display); font-weight: 500; }
+.info dd {
+  margin: 3px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
+}
+.info dd small { font-size: 12px; font-weight: 600; color: var(--berry); }
+.info .wide { grid-column: 1 / -1; border-left: 0; padding-left: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.info .wide dd { margin: 0; }
+.info .wide dd small { color: var(--ink-soft); font-weight: 500; font-family: var(--font-ui); }
+
+/* santa message: the one loud element */
+.santa-msg {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--night);
+  color: #fff;
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.santa-msg svg { flex: none; width: 44px; height: 32px; }
+.santa-msg p { margin: 0; font-family: var(--font-letter); font-weight: 700; font-size: 17px; line-height: 1.5; word-break: keep-all; }
+.santa-msg em { font-style: normal; color: var(--gold); }
+
+/* stub */
+.barcode { display: block; width: 100%; height: 56px; }
+.stub-meta { display: flex; justify-content: space-between; gap: 10px; margin: 8px 0 14px; font-size: 12px; color: var(--ink-soft); }
+.stub-meta b { font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--ink); letter-spacing: .06em; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 18px;
+  border: 0; border-radius: 14px;
+  background: var(--berry);
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform .15s var(--ease-out), background-color .15s;
+}
+.btn:hover { background: var(--berry-deep); }
+.btn:active { transform: scale(.98); }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-gold { background: var(--gold); color: #3a2a00; }
+.btn-gold:hover { background: #ffd36e; }
+
+/* back: the letter */
+.letter-card {
+  flex: 1;
+  display: flex; flex-direction: column;
+  padding: 22px 22px 20px;
+  border-radius: 20px;
+  background: #fffdf8;
+  color: var(--ink);
+  position: relative;
+}
+.letter-card::before { /* candy edge */
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: 20px;
+  padding: 6px;
+  background: repeating-linear-gradient(-45deg, var(--berry) 0 8px, #fff 8px 16px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+.letter-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 6px 6px 0; }
+.letter-head h2 { margin: 0; font-family: var(--font-letter); font-size: 15px; font-weight: 700; color: var(--berry); }
+.seal { width: 46px; height: 46px; flex: none; }
+.letter-body {
+  flex: 1;
+  margin: 14px 6px 12px;
+  font-family: var(--font-letter);
+  font-size: 16px;
+  line-height: 32px;
+  word-break: keep-all;
+  background: repeating-linear-gradient(to bottom, transparent 0 31px, #e5ddd0 31px 32px);
+  background-position: 0 6px;
+}
+.letter-body p { margin: 0 0 32px; }
+.letter-body .greet { font-weight: 700; }
+.letter-sign { margin: 0 6px 14px; text-align: right; font-family: var(--font-hand); font-size: 36px; line-height: 1; color: var(--berry); transform: rotate(-3deg); }
+.letter-card .btn { margin: 0 6px; width: calc(100% - 12px); }
+
+/* ---------- footer ---------- */
+.disclaimer {
+  position: relative; z-index: 1;
+  margin: 0;
+  padding: 18px var(--pad) calc(env(safe-area-inset-bottom) + 24px);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--mist);
+}
+
+/* ---------- intro: open the gift ---------- */
+.intro { display: none; z-index: 20; }
+.js .intro {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+  background:
+    radial-gradient(70% 45% at 50% 45%, #1f5a49 0%, rgba(31,90,73,0) 100%),
+    var(--night-deep);
+  transition: opacity .45s ease;
+}
+.intro.is-leaving { opacity: 0; pointer-events: none; }
+.intro h1 { margin: 22px 0 0; font-family: var(--font-letter); font-size: 24px; line-height: 1.4; font-weight: 700; word-break: keep-all; }
+.intro-sub { margin: 4px 0 18px; color: var(--mist); font-size: 14px; }
+.intro .btn { width: auto; min-width: 180px; }
+
+.gift { position: relative; width: 168px; height: 170px; margin-top: 6px; }
+.gift-box {
+  position: absolute; left: 14px; right: 14px; bottom: 0; height: 104px;
+  border-radius: 6px 6px 10px 10px;
+  background: var(--berry);
+}
+.gift-box::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 26px; margin-left: -13px; background: var(--gold); }
+.gift-lid {
+  position: absolute; left: 4px; right: 4px; bottom: 98px; height: 36px;
+  border-radius: 8px;
+  background: var(--berry-deep);
+  transform-origin: 8% 100%;
+  transition: transform .7s var(--ease-out);
+  z-index: 2;
+}
+.gift-lid::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 26px; margin-left: -13px; background: var(--gold); }
+.gift-lid::after { /* bow */
+  content: "";
+  position: absolute; left: 50%; top: -22px; width: 54px; height: 26px; margin-left: -27px;
+  background:
+    radial-gradient(ellipse 14px 12px at 14px 14px, transparent 5px, var(--gold) 6px 12px, transparent 13px),
+    radial-gradient(ellipse 14px 12px at 40px 14px, transparent 5px, var(--gold) 6px 12px, transparent 13px);
+}
+.gift-glow {
+  position: absolute; left: 50%; bottom: 80px; width: 130px; height: 150px; margin-left: -65px;
+  background: radial-gradient(closest-side, rgba(242,193,78,.95), rgba(242,193,78,0));
+  opacity: 0; transform: scale(.4);
+  transition: opacity .6s ease .15s, transform .8s var(--ease-out) .15s;
+}
+.gift-star { position: absolute; left: 50%; bottom: 96px; width: 34px; height: 34px; margin-left: -17px; fill: var(--gold); opacity: 0; transition: transform .9s var(--ease-out) .2s, opacity .4s ease .2s; z-index: 1; }
+.intro.is-opening .gift-lid { transform: translate(-6px, -54px) rotate(-24deg); }
+.intro.is-opening .gift-glow { opacity: 1; transform: scale(1.2); }
+.intro.is-opening .gift-star { opacity: 1; transform: translateY(-86px) rotate(200deg); }
+.intro:not(.is-opening) .gift { animation: wiggle 2.8s ease-in-out infinite; }
+@keyframes wiggle {
+  0%, 82%, 100% { transform: rotate(0); }
+  86% { transform: rotate(-3deg); }
+  90% { transform: rotate(3deg); }
+  94% { transform: rotate(-2deg); }
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .flake { animation: none; top: var(--y, 50%); }
+  .flip { transition: none; }
+  .ticket-wrap.is-entering { animation: none; }
+  .intro, .gift-lid, .gift-glow, .gift-star, .btn { transition: none; }
+  .intro:not(.is-opening) .gift { animation: none; }
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 374px) {
+  :root { --pad: 12px; }
+  .t-body { padding: 16px 16px 18px; }
+  .passenger-name { font-size: 25px; }
+  .info dd { font-size: 20px; }
+  .santa-msg p { font-size: 16px; }
+  .t-class { font-size: 12px; padding: 5px 9px 6px; }
+  .t-brand strong { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="snow col-fixed" id="snow" aria-hidden="true" data-testid="snow-layer"></div>
+
+<div class="app" data-testid="app-root">
+  <header class="appbar">
+    <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+      <circle cx="18" cy="18" r="18" fill="#b3203a"/>
+      <path d="M18 6l3.2 7.4 8 .7-6.1 5.3 1.9 7.8L18 22.9l-7 4.3 1.9-7.8-6.1-5.3 8-.7z" fill="#f2c14e"/>
+    </svg>
+    <h2 class="appbar-title">모바일 탑승권<small>Santa Air</small></h2>
+    <button class="icon-btn" type="button" id="replay" data-testid="ticket-replay-button" aria-label="선물 다시 열기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="9" width="18" height="12" rx="2"/><path d="M12 9v12M2 6h20v3H2zM12 6c-1-3-5-4-5-1.5S10 6 12 6zm0 0c1-3 5-4 5-1.5S14 6 12 6z"/>
+      </svg>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1" aria-label="탑승권">
+    <div class="ticket-wrap" id="ticket-wrap">
+      <div class="flip" id="flip" data-testid="ticket-card">
+
+        <!-- FRONT -->
+        <section class="face face-front" id="face-front" aria-label="탑승권 앞면">
+          <article class="ticket-card">
+            <div class="t-main">
+              <div class="t-head">
+                <div class="t-brand">
+                  <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+                    <circle cx="18" cy="18" r="18" fill="#fff"/>
+                    <path d="M18 6l3.2 7.4 8 .7-6.1 5.3 1.9 7.8L18 22.9l-7 4.3 1.9-7.8-6.1-5.3 8-.7z" fill="#b3203a"/>
+                  </svg>
+                  <strong data-testid="ticket-airline-name">Santa Air</strong>
+                </div>
+                <span class="t-class" data-testid="ticket-class">Reindeer First</span>
+              </div>
+              <div class="candy" aria-hidden="true"></div>
+
+              <div class="t-body">
+                <div class="passenger">
+                  <div>
+                    <span class="label">탑승객 <span>Passenger</span></span>
+                    <p class="passenger-name" data-testid="ticket-passenger-name">김지완<span>KIM JIWAN</span></p>
+                  </div>
+                  <span class="status" data-testid="ticket-status">탑승 준비 완료</span>
+                </div>
+
+                <div class="route" data-testid="ticket-route">
+                  <div>
+                    <p class="code" data-testid="ticket-origin-code">ICN</p>
+                    <p class="city">인천<small>Seoul Incheon</small></p>
+                  </div>
+                  <div class="route-mid">
+                    <div class="route-line">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>
+                    </div>
+                    <p class="route-time" data-testid="ticket-duration">11시간 40분<br>직항</p>
+                  </div>
+                  <div class="route-dest">
+                    <p class="code" data-testid="ticket-destination-code">ZRH</p>
+                    <p class="city">스위스 취리히<small>Zürich, Switzerland</small></p>
+                  </div>
+                </div>
+
+                <dl class="info">
+                  <div class="wide">
+                    <dt>출발일 <span>Date</span></dt>
+                    <dd data-testid="ticket-departure-date">24 DEC 2050 <small>토요일</small></dd>
+                  </div>
+                  <div>
+                    <dt>탑승 시작 <span>Boarding</span></dt>
+                    <dd data-testid="ticket-boarding-time">23:05</dd>
+                  </div>
+                  <div>
+                    <dt>출발 <span>Departs</span></dt>
+                    <dd data-testid="ticket-departure-time">23:45</dd>
+                  </div>
+                  <div>
+                    <dt>도착 <span>Arrives</span></dt>
+                    <dd data-testid="ticket-arrival-time">03:25 <small>+1</small></dd>
+                  </div>
+                  <div>
+                    <dt>탑승구 <span>Gate</span></dt>
+                    <dd data-testid="ticket-gate">N25</dd>
+                  </div>
+                  <div>
+                    <dt>좌석 <span>Seat</span></dt>
+                    <dd data-testid="ticket-seat">1A</dd>
+                  </div>
+                  <div>
+                    <dt>편명 <span>Flight</span></dt>
+                    <dd data-testid="ticket-flight-number">SA1224</dd>
+                  </div>
+                </dl>
+
+                <div class="santa-msg" data-testid="ticket-santa-message">
+                  <svg viewBox="0 0 44 32" fill="none" stroke="#f2c14e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                    <path d="M12 6h22l-3 13H15z"/>
+                    <path d="M12 6c-4 0-6 3-4 6M5 26h30c5 0 7-4 6-8"/>
+                    <path d="M15 19v7M29 19v7"/>
+                    <path d="M3 4l1 2.2L6.2 7 4 8 3 10.2 2 8 0 7l2-.8z" fill="#f2c14e" stroke="none"/>
+                  </svg>
+                  <p><em>산타 할아버지가</em> 지완이에게 주는 크리스마스 선물</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="t-stub">
+              <svg class="barcode" id="barcode" data-testid="ticket-barcode" role="img" aria-label="장식용 바코드" viewBox="0 0 240 56" preserveAspectRatio="none"></svg>
+              <div class="stub-meta">
+                <span>예약번호<br><b data-testid="ticket-booking-ref">NOEL-1224</b></span>
+                <span style="text-align:right">탑승 그룹<br><b>SANTA 1</b></span>
+              </div>
+              <button class="btn" type="button" id="open-letter" data-testid="ticket-letter-open-button" aria-controls="face-back">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                산타의 편지 읽기
+              </button>
+            </div>
+          </article>
+        </section>
+
+        <!-- BACK -->
+        <section class="face face-back" id="face-back" aria-label="산타의 편지" inert>
+          <article class="letter-card" data-testid="ticket-letter">
+            <div class="letter-head">
+              <h2>산타 할아버지의 편지</h2>
+              <svg class="seal" viewBox="0 0 46 46" aria-hidden="true" focusable="false">
+                <circle cx="23" cy="23" r="22" fill="#b3203a"/>
+                <circle cx="23" cy="23" r="17" fill="none" stroke="#f2c14e" stroke-width="1.5" stroke-dasharray="2 3"/>
+                <path d="M23 11l3.2 8 8.3.5-6.4 5.3 2.1 8.2L23 28.5l-7.2 4.5 2.1-8.2-6.4-5.3 8.3-.5z" fill="#f2c14e" transform="translate(0 -1)"/>
+              </svg>
+            </div>
+            <div class="letter-body">
+              <p class="greet">사랑하는 지완이에게</p>
+              <p>올해도 씩씩하게 잘 지낸 지완이에게 산타 할아버지가 특별한 여행을 선물한단다.</p>
+              <p>2050년 크리스마스 이브, 루돌프와 함께 눈 덮인 스위스 취리히로 떠나 보자꾸나. 창밖에서 반짝이는 별도 세어 보고, 따뜻한 코코아도 한 잔 마시렴.</p>
+              <p>준비됐니? 메리 크리스마스!</p>
+            </div>
+            <p class="letter-sign" data-testid="ticket-letter-signature">산타클로스가</p>
+            <button class="btn btn-gold" type="button" id="close-letter" data-testid="ticket-letter-close-button" aria-controls="face-front">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+              탑승권 보기
+            </button>
+          </article>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <p class="disclaimer" data-testid="ticket-disclaimer">산타가 드리는 기념 티켓이에요. 실제 항공권이 아니에요.</p>
+</div>
+
+<!-- intro -->
+<div class="intro col-fixed" id="intro" data-testid="ticket-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+  <div class="gift" aria-hidden="true">
+    <div class="gift-glow"></div>
+    <svg class="gift-star" viewBox="0 0 24 24"><path d="M12 1l3.1 7.2 7.9.7-6 5.2 1.8 7.7L12 17.6l-6.8 4.2L7 14.1 1 8.9l7.9-.7z"/></svg>
+    <div class="gift-box"></div>
+    <div class="gift-lid"></div>
+  </div>
+  <h1 id="intro-title">산타 할아버지의 선물이<br>도착했어요</h1>
+  <p class="intro-sub">지완이에게 온 선물이에요.</p>
+  <button class="btn btn-gold" type="button" id="open-gift" data-testid="ticket-gift-open-button">선물 열기</button>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var $ = function (id) { return document.getElementById(id); };
+  var body = document.body;
+  var intro = $('intro'), main = $('main'), wrap = $('ticket-wrap');
+  var flip = $('flip'), front = $('face-front'), back = $('face-back');
+  var openGift = $('open-gift'), replay = $('replay');
+  var openLetter = $('open-letter'), closeLetter = $('close-letter');
+  var timers = [];
+
+  /* ---- snow ---- */
+  var snow = $('snow');
+  for (var i = 0; i < 38; i++) {
+    var f = document.createElement('i');
+    var s = 2 + Math.random() * 4;
+    f.className = 'flake';
+    f.style.left = (Math.random() * 100) + '%';
+    f.style.width = f.style.height = s + 'px';
+    f.style.opacity = (0.3 + Math.random() * 0.5).toFixed(2);
+    f.style.setProperty('--dx', ((Math.random() - 0.5) * 80).toFixed(0) + 'px');
+    f.style.setProperty('--y', (Math.random() * 100).toFixed(0) + '%');
+    f.style.animationDuration = (9 + Math.random() * 11).toFixed(1) + 's';
+    f.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+    snow.appendChild(f);
+  }
+
+  /* ---- decorative barcode (seeded, not scannable) ---- */
+  (function () {
+    var svg = $('barcode'), seed = 1224, x = 0, out = '';
+    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+    function bar(w, gap) { out += '<rect x="' + x + '" y="0" width="' + w + '" height="56" fill="#14231f"/>'; x += w + gap; }
+    bar(2, 2); bar(1, 2); bar(2, 3);
+    while (x < 226) { bar(1 + Math.floor(rnd() * 3), 1 + Math.floor(rnd() * 3)); }
+    x = Math.min(x, 232); bar(1, 2); bar(2, 0);
+    svg.innerHTML = out;
+  })();
+
+  /* ---- intro ---- */
+  function clearTimers() { while (timers.length) clearTimeout(timers.pop()); }
+
+  function setLocked(on) {
+    body.classList.toggle('is-locked', on);
+    main.inert = on;
+  }
+
+  function showFront() {
+    flip.classList.remove('is-flipped');
+    back.inert = true; front.inert = false;
+  }
+
+  function reveal() {
+    intro.hidden = true;
+    setLocked(false);
+    if (!reduce.matches) {
+      wrap.classList.remove('is-entering'); void wrap.offsetWidth;
+      wrap.classList.add('is-entering');
+    }
+    main.focus({ preventScroll: true });
+  }
+
+  function startIntro() {
+    clearTimers();
+    showFront();
+    intro.hidden = false;
+    intro.classList.remove('is-opening', 'is-leaving');
+    setLocked(true);
+    window.scrollTo(0, 0);
+    openGift.focus({ preventScroll: true });
+  }
+
+  openGift.addEventListener('click', function () {
+    if (reduce.matches) { reveal(); return; }
+    intro.classList.add('is-opening');
+    openGift.disabled = true;
+    timers.push(setTimeout(function () { intro.classList.add('is-leaving'); }, 1300));
+    timers.push(setTimeout(function () { openGift.disabled = false; reveal(); }, 1750));
+  });
+
+  replay.addEventListener('click', startIntro);
+
+  /* ---- flip ---- */
+  openLetter.addEventListener('click', function () {
+    back.inert = false; front.inert = true;
+    flip.classList.add('is-flipped');
+    closeLetter.focus({ preventScroll: true });
+  });
+  closeLetter.addEventListener('click', function () {
+    front.inert = false; back.inert = true;
+    flip.classList.remove('is-flipped');
+    openLetter.focus({ preventScroll: true });
+  });
+
+  /* ---- init ---- */
+  if (document.documentElement.classList.contains('js')) {
+    setLocked(true);
+    openGift.focus({ preventScroll: true });
+  } else {
+    intro.hidden = true;
+  }
+})();
+</script>
+</body>
+</html>
