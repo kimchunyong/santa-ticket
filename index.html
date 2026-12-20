@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0e2620">
 <title>김지완의 모바일 탑승권 | Santa Air SA1224</title>
 <meta name="description" content="산타 할아버지가 지완이에게 주는 크리스마스 기념 탑승권">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Ccircle cx='23' cy='23' r='22' fill='%23b3203a'/%3E%3Cpath d='M23 10l3.2 8 8.3.5-6.4 5.3 2.1 8.2L23 27.5l-7.2 4.5 2.1-8.2-6.4-5.3 8.3-.5z' fill='%23f2c14e'/%3E%3C/svg%3E">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -405,9 +406,11 @@ main { position: relative; z-index: 1; flex: 1; padding: 6px var(--pad) 8px; }
   line-height: 32px;
   word-break: keep-all;
   background: repeating-linear-gradient(to bottom, transparent 0 31px, #e5ddd0 31px 32px);
-  background-position: 0 6px;
+  background-size: 100% 32px; /* period == line-height (32px) */
+  background-position: 0 0;   /* rule sits under each line box, first rule under line 1 */
 }
-.letter-body p { margin: 0 0 32px; }
+.letter-body p { margin: 0 0 32px; } /* 1 line of spacing */
+.letter-body p:last-child { margin-bottom: 0; }
 .letter-body .greet { font-weight: 700; }
 .letter-sign { margin: 0 6px 14px; text-align: right; font-family: var(--font-hand); font-size: 36px; line-height: 1; color: var(--berry); transform: rotate(-3deg); }
 .letter-card .btn { margin: 0 6px; width: calc(100% - 12px); }
