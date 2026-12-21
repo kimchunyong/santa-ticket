@@ -66,6 +66,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex;
   flex-direction: column;
   overflow-x: clip;
+  padding-bottom: calc(env(safe-area-inset-bottom) + 24px);
   background:
     radial-gradient(120% 40% at 50% 0%, #1f5a49 0%, rgba(31, 90, 73, 0) 70%),
     linear-gradient(180deg, var(--night) 0%, #0b1f1a 100%);
@@ -415,17 +416,6 @@ main { position: relative; z-index: 1; flex: 1; padding: 6px var(--pad) 8px; }
 .letter-sign { margin: 0 6px 14px; text-align: right; font-family: var(--font-hand); font-size: 36px; line-height: 1; color: var(--berry); transform: rotate(-3deg); }
 .letter-card .btn { margin: 0 6px; width: calc(100% - 12px); }
 
-/* ---------- footer ---------- */
-.disclaimer {
-  position: relative; z-index: 1;
-  margin: 0;
-  padding: 18px var(--pad) calc(env(safe-area-inset-bottom) + 24px);
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--mist);
-}
-
 /* ---------- intro: open the gift ---------- */
 .intro { display: none; z-index: 20; }
 .js .intro {
@@ -657,7 +647,6 @@ main { position: relative; z-index: 1; flex: 1; padding: 6px var(--pad) 8px; }
     </div>
   </main>
 
-  <p class="disclaimer" data-testid="ticket-disclaimer">산타가 드리는 기념 티켓이에요. 실제 항공권이 아니에요.</p>
 </div>
 
 <!-- intro -->
